@@ -1,0 +1,316 @@
+{
+  "method": "deterministic rule-based validation; no generative model",
+  "overall": "PASS",
+  "scope": "Independent prototype only: schema metadata and public synthetic fixtures.",
+  "modules": [
+    {
+      "module": "GIS",
+      "status": "PASS",
+      "scope": "Reference recipe schema only; raster data UNVERIFIED.",
+      "exit_code": 0,
+      "evidence": {
+        "checked_at_utc": "2026-12-29T14:10:30.188785+00:00",
+        "issue": "https://github.com/OHDSI/gaiaCatalog/issues/18",
+        "schema": "https://raw.githubusercontent.com/OHDSI/gaiaCatalog/ef8b2757bfbc64fa052430807a6e87e7f866694a/schema/generated/gaia_recipe_v0_1.schema.json",
+        "schema_sha256": "9928a650e93611d46832ff2d8cef322cb97ce6ab1b9d9167fbb686c0767fdb96",
+        "schema_valid": true,
+        "errors": [],
+        "negative_controls_rejected": {
+          "no CRS": true,
+          "bad dtype": true,
+          "no license": true,
+          "no retrieval URL": true,
+          "no files": true,
+          "bad period": true,
+          "band zero": true,
+          "unknown field": true
+        },
+        "legend_codes": 41,
+        "metadata_sources": [
+          "https://brasil.mapbiomas.org/iniciativas-e-produtos/cobertura-e-uso-da-terra/cobertura-30m/cobertura/",
+          "https://brasil.mapbiomas.org/faq/"
+        ],
+        "data_status": "UNVERIFIED: no raster read, metadata probes (if requested) are HTTP only; CRS/dtype/nodata/actual classes need pixel/header validation and SHA-256 before ingest",
+        "http_head": [
+          {
+            "url": "https://storage.googleapis.com/mapbiomas-public/initiatives/brasil/collection11/lulc/coverage/brazil_coverage/brazil_coverage-col11_2024.tif",
+            "http_status": 403,
+            "error_type": "HTTPError",
+            "binary_verified": false
+          },
+          {
+            "url": "https://storage.googleapis.com/mapbiomas-public/initiatives/brasil/collection11/lulc/coverage/brazil_coverage/brazil_coverage-col11_2025.tif",
+            "http_status": 403,
+            "error_type": "HTTPError",
+            "binary_verified": false
+          }
+        ]
+      }
+    },
+    {
+      "module": "HADES",
+      "status": "PASS",
+      "scope": "Published synthetic fixtures only; clinical and production validation UNVERIFIED.",
+      "exit_code": 0,
+      "evidence": {
+        "upstream": "https://github.com/OHDSI/StudyStudio",
+        "revision": "78f38c02ef632c18f26cc1d9e1631da942a22746",
+        "synthetic_only": true,
+        "test_scope": "independent listed file size/SHA-256, protocol pin, public detached signature and simplified demo-roster checks; not the full UI/application or actual clinical/regulatory certification",
+        "all_expected": true,
+        "decisions_matched": 12,
+        "manifest_entries_checked": 216,
+        "manifest_mismatches": 2,
+        "pack_signatures_valid": 5,
+        "coordinator_checks": [
+          {
+            "artifact": "protocol",
+            "valid_signatures": 1,
+            "matches_demo_roster": true,
+            "key_ids": [
+              "XwTOIuEp7nivqcYSZoPJkA8_vHAYbyugxelIweFqWTY"
+            ]
+          },
+          {
+            "artifact": "roster",
+            "valid_signatures": 1,
+            "matches_demo_roster": true,
+            "key_ids": [
+              "XwTOIuEp7nivqcYSZoPJkA8_vHAYbyugxelIweFqWTY"
+            ]
+          }
+        ],
+        "cases": [
+          {
+            "site": "Site_A",
+            "archive_sha256": "5b21e5dced0fa1ac5aadedbf99eda85531667d066b452a37699aee23e039018a",
+            "entries": 24,
+            "manifest_issues": [],
+            "pin_issues": [],
+            "signatures": 0,
+            "valid_signatures": 0,
+            "roster_issues": [],
+            "identity_ok": true,
+            "integrity_decision": "adopt",
+            "scenario": "standard",
+            "fixture": "samples/standard/packs/Site_A_ACEI_ANGIO_2026.studypack.zip",
+            "expected": "adopt",
+            "matches_expected": true,
+            "matches_expected_reason": true
+          },
+          {
+            "site": "Site_B",
+            "archive_sha256": "3c2c6c8d70382afc95f592f8c30efd80141e00b8d57505380ac1498cf80b563e",
+            "entries": 24,
+            "manifest_issues": [],
+            "pin_issues": [],
+            "signatures": 0,
+            "valid_signatures": 0,
+            "roster_issues": [],
+            "identity_ok": true,
+            "integrity_decision": "adopt",
+            "scenario": "standard",
+            "fixture": "samples/standard/packs/Site_B_ACEI_ANGIO_2026.studypack.zip",
+            "expected": "adopt",
+            "matches_expected": true,
+            "matches_expected_reason": true
+          },
+          {
+            "site": "Site_C",
+            "archive_sha256": "26f521c171a3f4fe04aeb5a099ee0bbad65ce9bfb2b266e611ed845ec5056271",
+            "entries": 24,
+            "manifest_issues": [
+              {
+                "path": "results/CohortMethodModule/cm_result.csv",
+                "reason": "size_or_digest"
+              }
+            ],
+            "pin_issues": [],
+            "signatures": 0,
+            "valid_signatures": 0,
+            "roster_issues": [],
+            "identity_ok": true,
+            "integrity_decision": "exclude",
+            "scenario": "standard",
+            "fixture": "samples/standard/packs/Site_C_ACEI_ANGIO_2026.studypack.zip",
+            "expected": "exclude",
+            "matches_expected": true,
+            "matches_expected_reason": true
+          },
+          {
+            "site": "Site_D",
+            "archive_sha256": "08752195eb60aab0f80e0e2a34b0580e0b3f125ee74c0941d653e613ffdfa06f",
+            "entries": 24,
+            "manifest_issues": [],
+            "pin_issues": [
+              {
+                "path": "code/ExecuteAnalyses.R",
+                "type": "protected-section"
+              }
+            ],
+            "signatures": 0,
+            "valid_signatures": 0,
+            "roster_issues": [],
+            "identity_ok": true,
+            "integrity_decision": "exclude",
+            "scenario": "standard",
+            "fixture": "samples/standard/packs/Site_D_ACEI_ANGIO_2026.studypack.zip",
+            "expected": "exclude",
+            "matches_expected": true,
+            "matches_expected_reason": true
+          },
+          {
+            "site": "Site_A",
+            "archive_sha256": "a8fc35430881b34d12d6cf1b8c2fbeb8484b2d8848180a23ad0da070a7be7908",
+            "entries": 5,
+            "manifest_issues": [],
+            "pin_issues": [],
+            "signatures": 0,
+            "valid_signatures": 0,
+            "roster_issues": [],
+            "identity_ok": true,
+            "integrity_decision": "adopt",
+            "scenario": "r-script",
+            "fixture": "samples/r-script/packs/Site_A_FACT_REL_2026.studypack.zip",
+            "expected": "adopt",
+            "matches_expected": true,
+            "matches_expected_reason": true
+          },
+          {
+            "site": "Site_B",
+            "archive_sha256": "f96e74e7251621e52d2b376e54126d58dfdc982b84420b68349d04bed9dee5bb",
+            "entries": 5,
+            "manifest_issues": [],
+            "pin_issues": [],
+            "signatures": 0,
+            "valid_signatures": 0,
+            "roster_issues": [],
+            "identity_ok": true,
+            "integrity_decision": "adopt",
+            "scenario": "r-script",
+            "fixture": "samples/r-script/packs/Site_B_FACT_REL_2026.studypack.zip",
+            "expected": "adopt",
+            "matches_expected": true,
+            "matches_expected_reason": true
+          },
+          {
+            "site": "Site_C",
+            "archive_sha256": "119cdb9dc28902dc516877c286b12e99df3b221faa11843024041c559deb4d58",
+            "entries": 5,
+            "manifest_issues": [],
+            "pin_issues": [
+              {
+                "path": "code/ExecuteAnalyses.R",
+                "type": "protected-section"
+              }
+            ],
+            "signatures": 0,
+            "valid_signatures": 0,
+            "roster_issues": [],
+            "identity_ok": true,
+            "integrity_decision": "exclude",
+            "scenario": "r-script",
+            "fixture": "samples/r-script/packs/Site_C_FACT_REL_2026.studypack.zip",
+            "expected": "exclude",
+            "matches_expected": true,
+            "matches_expected_reason": true
+          },
+          {
+            "site": "Site_D",
+            "archive_sha256": "4a89a3a4d8783052142726ef1433b46212b9183037a4da30872f881c12919183",
+            "entries": 5,
+            "manifest_issues": [
+              {
+                "path": "results/_root/fact_relationships-aggregated-and-relative-data.csv",
+                "reason": "size_or_digest"
+              }
+            ],
+            "pin_issues": [],
+            "signatures": 0,
+            "valid_signatures": 0,
+            "roster_issues": [],
+            "identity_ok": true,
+            "integrity_decision": "exclude",
+            "scenario": "r-script",
+            "fixture": "samples/r-script/packs/Site_D_FACT_REL_2026.studypack.zip",
+            "expected": "exclude",
+            "matches_expected": true,
+            "matches_expected_reason": true
+          },
+          {
+            "site": "Site_A",
+            "archive_sha256": "6a9027cf96f821fd5cf2911acf2111fb5f4941615d20888ab256cc5efe9759e0",
+            "entries": 25,
+            "manifest_issues": [],
+            "pin_issues": [],
+            "signatures": 2,
+            "valid_signatures": 2,
+            "roster_issues": [],
+            "identity_ok": true,
+            "integrity_decision": "adopt",
+            "scenario": "regulatory",
+            "fixture": "samples/regulatory/packs/Site_A_ACEI_ANGIO_2026.studypack.zip",
+            "expected": "adopt",
+            "matches_expected": true,
+            "matches_expected_reason": true
+          },
+          {
+            "site": "Site_B",
+            "archive_sha256": "317642c58cb58dceb12aa5fe9873cfb3320ef0ecd58e2a621fce63fe11dc2dde",
+            "entries": 25,
+            "manifest_issues": [],
+            "pin_issues": [],
+            "signatures": 1,
+            "valid_signatures": 1,
+            "roster_issues": [],
+            "identity_ok": true,
+            "integrity_decision": "adopt",
+            "scenario": "regulatory",
+            "fixture": "samples/regulatory/packs/Site_B_ACEI_ANGIO_2026.studypack.zip",
+            "expected": "adopt",
+            "matches_expected": true,
+            "matches_expected_reason": true
+          },
+          {
+            "site": "Site_C",
+            "archive_sha256": "dad2d4470b64711c6032d9b03f71ebeac30f4b99c39ab391d73887a14b71c952",
+            "entries": 25,
+            "manifest_issues": [],
+            "pin_issues": [],
+            "signatures": 1,
+            "valid_signatures": 1,
+            "roster_issues": [
+              "not-enrolled"
+            ],
+            "identity_ok": true,
+            "integrity_decision": "exclude",
+            "scenario": "regulatory",
+            "fixture": "samples/regulatory/packs/Site_C_ACEI_ANGIO_2026.studypack.zip",
+            "expected": "exclude",
+            "matches_expected": true,
+            "matches_expected_reason": true
+          },
+          {
+            "site": "Site_D",
+            "archive_sha256": "0ca0ff2905439b03c0083d3beac8208f7816b48b745672366615f89a8f8fdf5f",
+            "entries": 25,
+            "manifest_issues": [],
+            "pin_issues": [],
+            "signatures": 1,
+            "valid_signatures": 1,
+            "roster_issues": [
+              "revoked"
+            ],
+            "identity_ok": true,
+            "integrity_decision": "exclude",
+            "scenario": "regulatory",
+            "fixture": "samples/regulatory/packs/Site_D_ACEI_ANGIO_2026.studypack.zip",
+            "expected": "exclude",
+            "matches_expected": true,
+            "matches_expected_reason": true
+          }
+        ]
+      }
+    }
+  ]
+}

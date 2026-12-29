@@ -1,0 +1,280 @@
+{
+  "@context": {
+    "schema": "http://schema.org/",
+    "cdif": "https://w3id.org/cdif/",
+    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+    "geocr": "http://mlcommons.org/croissant/geocr/",
+    "geosparql": "http://www.opengis.net/ont/geosparql#",
+    "dcterms": "http://purl.org/dc/terms/",
+    "spdx": "http://spdx.org/rdf/terms#",
+    "gaia": "https://w3id.org/ohdsi/gaia/"
+  },
+  "@id": "https://w3id.org/ohdsi/gaia/recipe/br_2024_2025_mapbiomas_col11_land_cover",
+  "@type": [
+    "schema:Dataset"
+  ],
+  "schema:identifier": {
+    "@type": [
+      "schema:PropertyValue"
+    ],
+    "schema:propertyID": {
+      "@id": "https://w3id.org/ohdsi/gaia/recipe/"
+    },
+    "schema:value": "br_2024_2025_mapbiomas_col11_land_cover"
+  },
+  "schema:name": "MapBiomas Brazil Collection 11 LULC (2024–2025 pilot)",
+  "schema:description": "DRAFT; two years drawn from the MapBiomas annual national categorical Landsat-derived 30 m nominal time series (1985–2025). Environmental exposure context, not individual exposure or diagnosis. Published WGS84 native data; EPSG:4326 and proposed uint8 must be confirmed on each actual GeoTIFF. Published legend contains hierarchy and beta classes; presence of every code is not asserted. Missing-data code not asserted; inspect TIFF nodata/masks first. Use nearest-neighbour only for categorical resampling. For area use equal-area CRS or geodesic pixel area, not 900 m² per geographic pixel. Report valid fraction; do not treat missing as zero exposure.",
+  "schema:version": "Collection 11",
+  "schema:dateModified": "2026-12-29",
+  "schema:publisher": {
+    "@type": [
+      "schema:Organization"
+    ],
+    "schema:name": "MapBiomas Brasil"
+  },
+  "schema:url": "https://brasil.mapbiomas.org/iniciativas-e-produtos/cobertura-e-uso-da-terra/cobertura-30m/cobertura/",
+  "schema:license": [
+    "https://creativecommons.org/licenses/by/4.0/"
+  ],
+  "schema:conditionsOfAccess": [
+    "Open access with attribution to Projeto MapBiomas, annual land-cover/use mapping, collection 11, access date and source URL. Public download URL pattern published by MapBiomas; binary retrieval was not confirmed."
+  ],
+  "gaia:representation": "raster",
+  "geosparql:crs": {
+    "@id": "http://www.opengis.net/def/crs/EPSG/0/4326"
+  },
+  "geocr:spatialResolution": {
+    "schema:value": 30,
+    "schema:unitCode": "http://qudt.org/vocab/unit/M"
+  },
+  "geocr:temporalResolution": "P1Y",
+  "gaia:validity": {
+    "gaia:start": "2024",
+    "gaia:end": "2025",
+    "gaia:layout": "file_per_period"
+  },
+  "gaia:updateFrequency": "annual series; fixed pilot 2024–2025",
+  "schema:distribution": [
+    {
+      "@type": [
+        "schema:DataDownload"
+      ],
+      "schema:contentUrl": "https://storage.googleapis.com/mapbiomas-public/initiatives/brasil/collection11/lulc/coverage/brazil_coverage/brazil_coverage-col11_2024.tif",
+      "schema:encodingFormat": "image/tiff"
+    },
+    {
+      "@type": [
+        "schema:DataDownload"
+      ],
+      "schema:contentUrl": "https://storage.googleapis.com/mapbiomas-public/initiatives/brasil/collection11/lulc/coverage/brazil_coverage/brazil_coverage-col11_2025.tif",
+      "schema:encodingFormat": "image/tiff"
+    }
+  ],
+  "schema:variableMeasured": [
+    {
+      "@id": "https://w3id.org/ohdsi/gaia/recipe/br_2024_2025_mapbiomas_col11_land_cover/var/land_cover",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "land_cover",
+      "schema:description": "Nominal class ID, dimensionless and unordered; uint8 is provisional, not measured.",
+      "cdif:role": "Measure",
+      "cdif:physicalDataType": "uint8",
+      "gaia:band": 1,
+      "gaia:valueDomain": [
+        {
+          "gaia:code": "1",
+          "gaia:label": "Forest (level 1)"
+        },
+        {
+          "gaia:code": "3",
+          "gaia:label": "Forest formation"
+        },
+        {
+          "gaia:code": "6",
+          "gaia:label": "Floodable forest"
+        },
+        {
+          "gaia:code": "4",
+          "gaia:label": "Savanna formation"
+        },
+        {
+          "gaia:code": "7",
+          "gaia:label": "Flooded savanna (beta)"
+        },
+        {
+          "gaia:code": "5",
+          "gaia:label": "Mangrove"
+        },
+        {
+          "gaia:code": "49",
+          "gaia:label": "Wooded restinga"
+        },
+        {
+          "gaia:code": "10",
+          "gaia:label": "Herbaceous and shrub vegetation (level 1)"
+        },
+        {
+          "gaia:code": "11",
+          "gaia:label": "Flooded fields and wetlands"
+        },
+        {
+          "gaia:code": "77",
+          "gaia:label": "Herbaceous shrubland"
+        },
+        {
+          "gaia:code": "12",
+          "gaia:label": "Grassland"
+        },
+        {
+          "gaia:code": "84",
+          "gaia:label": "Salt marsh (beta)"
+        },
+        {
+          "gaia:code": "50",
+          "gaia:label": "Herbaceous or shrub restinga"
+        },
+        {
+          "gaia:code": "32",
+          "gaia:label": "Hypersaline tidal flat (apicum)"
+        },
+        {
+          "gaia:code": "29",
+          "gaia:label": "Rock outcrop"
+        },
+        {
+          "gaia:code": "14",
+          "gaia:label": "Agriculture and livestock (level 1)"
+        },
+        {
+          "gaia:code": "15",
+          "gaia:label": "Pasture"
+        },
+        {
+          "gaia:code": "18",
+          "gaia:label": "Agriculture"
+        },
+        {
+          "gaia:code": "19",
+          "gaia:label": "Temporary crop"
+        },
+        {
+          "gaia:code": "39",
+          "gaia:label": "Soybean"
+        },
+        {
+          "gaia:code": "20",
+          "gaia:label": "Sugarcane"
+        },
+        {
+          "gaia:code": "40",
+          "gaia:label": "Rice"
+        },
+        {
+          "gaia:code": "62",
+          "gaia:label": "Cotton (beta)"
+        },
+        {
+          "gaia:code": "41",
+          "gaia:label": "Other temporary crops"
+        },
+        {
+          "gaia:code": "36",
+          "gaia:label": "Perennial crop"
+        },
+        {
+          "gaia:code": "46",
+          "gaia:label": "Coffee"
+        },
+        {
+          "gaia:code": "47",
+          "gaia:label": "Citrus"
+        },
+        {
+          "gaia:code": "35",
+          "gaia:label": "Oil palm"
+        },
+        {
+          "gaia:code": "48",
+          "gaia:label": "Other perennial crops"
+        },
+        {
+          "gaia:code": "9",
+          "gaia:label": "Tree plantation"
+        },
+        {
+          "gaia:code": "21",
+          "gaia:label": "Mosaic of uses"
+        },
+        {
+          "gaia:code": "22",
+          "gaia:label": "Non-vegetated area (level 1)"
+        },
+        {
+          "gaia:code": "23",
+          "gaia:label": "Beach, dune and sand area"
+        },
+        {
+          "gaia:code": "24",
+          "gaia:label": "Urbanized area"
+        },
+        {
+          "gaia:code": "30",
+          "gaia:label": "Mining"
+        },
+        {
+          "gaia:code": "75",
+          "gaia:label": "Photovoltaic power plant"
+        },
+        {
+          "gaia:code": "91",
+          "gaia:label": "Wind farm (beta)"
+        },
+        {
+          "gaia:code": "25",
+          "gaia:label": "Other non-vegetated area"
+        },
+        {
+          "gaia:code": "26",
+          "gaia:label": "Water body (level 1)"
+        },
+        {
+          "gaia:code": "33",
+          "gaia:label": "River, lake and ocean"
+        },
+        {
+          "gaia:code": "31",
+          "gaia:label": "Aquaculture"
+        }
+      ]
+    }
+  ],
+  "gaia:files": [
+    {
+      "gaia:path": "brazil_coverage-col11_2024.tif",
+      "gaia:period": {
+        "gaia:start": "2024",
+        "gaia:end": "2024"
+      }
+    },
+    {
+      "gaia:path": "brazil_coverage-col11_2025.tif",
+      "gaia:period": {
+        "gaia:start": "2025",
+        "gaia:end": "2025"
+      }
+    }
+  ],
+  "gaia:retrieval": {
+    "gaia:method": "download",
+    "gaia:url": "https://storage.googleapis.com/mapbiomas-public/initiatives/brasil/collection11/lulc/coverage/brazil_coverage"
+  },
+  "schema:subjectOf": {
+    "dcterms:conformsTo": [
+      {
+        "@id": "https://w3id.org/ohdsi/gaia/recipe/0.1"
+      }
+    ]
+  }
+}

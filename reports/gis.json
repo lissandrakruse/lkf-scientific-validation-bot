@@ -1,0 +1,38 @@
+{
+  "checked_at_utc": "2026-12-29T14:10:01.091798+00:00",
+  "issue": "https://github.com/OHDSI/gaiaCatalog/issues/18",
+  "schema": "https://raw.githubusercontent.com/OHDSI/gaiaCatalog/ef8b2757bfbc64fa052430807a6e87e7f866694a/schema/generated/gaia_recipe_v0_1.schema.json",
+  "schema_sha256": "9928a650e93611d46832ff2d8cef322cb97ce6ab1b9d9167fbb686c0767fdb96",
+  "schema_valid": true,
+  "errors": [],
+  "negative_controls_rejected": {
+    "no CRS": true,
+    "bad dtype": true,
+    "no license": true,
+    "no retrieval URL": true,
+    "no files": true,
+    "bad period": true,
+    "band zero": true,
+    "unknown field": true
+  },
+  "legend_codes": 41,
+  "metadata_sources": [
+    "https://brasil.mapbiomas.org/iniciativas-e-produtos/cobertura-e-uso-da-terra/cobertura-30m/cobertura/",
+    "https://brasil.mapbiomas.org/faq/"
+  ],
+  "data_status": "UNVERIFIED: no raster read, metadata probes (if requested) are HTTP only; CRS/dtype/nodata/actual classes need pixel/header validation and SHA-256 before ingest",
+  "http_head": [
+    {
+      "url": "https://storage.googleapis.com/mapbiomas-public/initiatives/brasil/collection11/lulc/coverage/brazil_coverage/brazil_coverage-col11_2024.tif",
+      "http_status": 403,
+      "error_type": "HTTPError",
+      "binary_verified": false
+    },
+    {
+      "url": "https://storage.googleapis.com/mapbiomas-public/initiatives/brasil/collection11/lulc/coverage/brazil_coverage/brazil_coverage-col11_2025.tif",
+      "http_status": 403,
+      "error_type": "HTTPError",
+      "binary_verified": false
+    }
+  ]
+}
